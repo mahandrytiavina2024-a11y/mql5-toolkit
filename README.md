@@ -1,4 +1,4 @@
-# Trading Research & MQL5 Tooling
+# MQL5 Toolkit — indicateurs, scripts et skills
 
 Collection d'outils de recherche MetaTrader 5 : indicateurs SMC/ICT, détecteur de motifs harmoniques, scripts Python d'analyse et bibliothèque de skills agents.
 
