@@ -1,39 +1,27 @@
-# Trading Research — GOLD-T / Dragon Phoenix
+# Trading Research & MQL5 Tooling
 
-Dépôt de recherche reproductible autour d'un EA MetaTrader 5 (`DRAGON PHOENIX.ex5`) et d'un EA de substitution écrit pour l'étude.
+Collection d'outils de recherche MetaTrader 5 : indicateurs SMC/ICT, détecteur de motifs harmoniques, scripts Python d'analyse et bibliothèque de skills agents.
 
-## Avertissement
+Auteur : [mahandrytiavina2024-a11y](https://github.com/mahandrytiavina2024-a11y)
 
-`Gold_ATR_M15_NoGrid` est **rejeté** par le backtest : drawdown maximal **212,2 %** du capital de départ et solde nul après **451 trades**. Ne pas l'utiliser en réel et ne pas l'attacher à un compte réel.
+## Ce que contient ce dépôt
 
-Toutes les mesures proviennent d'un compte **démo**. Aucun identifiant de compte, mot de passe, clé d'API ni chemin local n'est inclus dans ce dépôt.
+| Dossier | Contenu |
+|---|---|
+| `indicators/` | 7 sources MQL5 : `SMC_Zones_Pro` et ses variantes (`V2`, `Context`, `Figures`, `Visual`), `HarmonicPlan`, `Attach_SMC_Zones_Pro`. |
+| `scripts/` | 4 scripts Python : extraction des deals MT5, analyse de structure, backtest, balayage de paramètres. |
+| `skills/` | 14 skills d'agents, 36 fichiers (`agent-guard`, `agent-reach`, `autopilot`, `code-review`, `trade`, `reverse-engineer-anything`, etc.). |
+| `ea/` | `Gold_ATR_M15_NoGrid.mq5` — EA expérimental de recherche. |
 
-## Résultats principaux
+## Points forts
 
-- 40 entrées observées le 2026-12-10, magics `76543` (SELL) et `76544` (BUY).
-- Pas de grille **fixe en USD** : +4,044 USD (σ 0,361, n=8) puis ~8,0 USD (n=4), toujours contre la position.
-- Deux stratégies dans le binaire : `DRAGON` (ouverture BUY + SELL au même prix) puis `MSEA` (grid).
-- Sorties : magic 76543 **+54,87 USD** (n=13) ; magic 76544 **−19,18 USD** (n=19, σ 14,95, min −41,16).
-- Déclencheur de la première entrée : **non identifié** (dispersion trop forte pour en déduire une règle).
+- Indicateurs **lecture seule** : aucun ordre envoyé, affichage et export JSON uniquement.
+- Détecteur harmonique : Gartley / Bat / Butterfly / Crab, zones PRZ et plan entrée/SL/TP.
+- SMC/ICT : swings, BOS/CHoCH, Order Blocks, FVG, premium/discount, killzones.
+- Scripts Python reproductifs branchés sur l'API `MetaTrader5` (lecture seule).
+- Documentation dédiée : `docs/INDICATORS.md` et `docs/SKILLS.md`.
 
-Détails : `docs/FINDINGS.md` et `docs/facodu_extract_journal.md`.
-
-## Contenu
-
-| Dossier | Fichier | Rôle |
-|---|---|---|
-| `ea/` | `Gold_ATR_M15_NoGrid.mq5` | EA candidat (rejeté), source MQL5 |
-| `indicators/` | sources `.mq5` | Indicateurs SMC et harmonique — voir `docs/INDICATORS.md` |
-| `scripts/` | `extract_bot_rules.py` | Extraction des deals MT5 et alignement M1 |
-| `scripts/` | `analyze_rules.py` | Mesure du pas de grille et des localisations |
-| `scripts/` | `backtest_gold_atr_m15.py` | Backtest du candidat avec découpe temporelle |
-| `scripts/` | `sweep_gold_atr.py` | Balayage de 15 configurations de risque |
-| `docs/` | `facodu_extract_journal.md` | Journal daté des preuves |
-| `docs/` | `FINDINGS.md` | Synthèse chiffrée et verdict |
-
-## Reproduire
-
-Windows + MetaTrader 5 connecté + Python avec le paquet `MetaTrader5`.
+## Utilisation
 
 ```bash
 pip install -r requirements.txt
@@ -43,15 +31,10 @@ python scripts/backtest_gold_atr_m15.py
 python scripts/sweep_gold_atr.py
 ```
 
-L'extraction lit le terminal via l'API Python (lecture seule). `extract_bot_rules.py` écrit `bot_entries.json` dans le dossier courant ; `analyze_rules.py` le relit. Les dates, symboles et magics sont des constantes en tête de script.
+Pour les indicateurs : copier les `.mq5` de `indicators/` dans `MQL5\Indicators` puis compiler dans MetaEditor.
 
-## Limites du modèle
-
-- Backtest Python des règles, **pas** le Strategy Tester MT5 avec ticks réels.
-- Spread fixé à 0,49 USD ; commission et slippage absents.
-- Si SL et TP sont touchés dans la même barre, le SL est privilégié (cas conservateur).
-- 15 configurations testées : seuil de Bonferroni t ≈ 2,94 ; meilleur t observé = 2,20 → aucun edge démontré.
+Pour les skills : copier les dossiers de `skills/claude/` dans `~/.claude/skills/` et ceux de `skills/agents/` dans `~/.agents/skills/`.
 
 ## Sécurité
 
-Aucun secret dans ce dépôt. Les identifiants de compte, le nom du broker et les chemins locaux ont été remplacés par des placeholders (`<demo-account>`, `<broker>-Demo`, `<TERMINAL_ID>`, `%USERPROFILE%`). Le binaire `.ex5` d'origine n'est pas inclus.
+Aucun secret, clé API, identifiant de compte ou nom de broker dans ce dépôt. Les chemins locaux sont remplacés par `%USERPROFILE%`. Seules des sources `.mq5` sont publiées — aucun binaire `.ex5`.
