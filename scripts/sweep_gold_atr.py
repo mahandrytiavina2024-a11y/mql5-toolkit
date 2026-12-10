@@ -133,7 +133,7 @@ def run(sl_mult, tp_mult, breakout=20):
 
 
 print(f"spread={spread_usd:.2f} USD | min_dist={min_dist:.2f} USD | capital={BAL:.2f} USD")
-print("SLxATR TPxATR |    n   win%     PF   moyUSD     t   DDmaxUSD  DD%solde  ruine  maxStreak  SLdistUSD")
+print("SLxATR TPxATR |    n   win%     PF   moyUSD     t   DDmaxUSD  DD%solde  stop   maxStreak  SLdistUSD")
 for sl in (0.1, 0.25, 0.5, 0.75, 1.0):
     for tp in (1.0, 2.0, 3.0):
         r = run(sl, tp)

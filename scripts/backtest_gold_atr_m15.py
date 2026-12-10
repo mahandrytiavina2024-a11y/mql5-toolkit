@@ -166,9 +166,9 @@ def report(label, subset, balance=START_CAPITAL):
             break
     print(f"t-stat={tstat:.2f} IC95=[{st.mean(pnl)-1.96*se:+.2f}, {st.mean(pnl)+1.96*se:+.2f}] USD | serie max de pertes={maxstreak}")
     if ruin:
-        print(f"RUINE: solde <= 0 apres {ruin[0]} trades, le {ruin[1]}")
+        print(f"STOP: solde <= 0 apres {ruin[0]} trades, le {ruin[1]}")
     else:
-        print("RUINE: aucun point de solde <= 0 dans cet echantillon")
+        print("STOP: aucun point de solde <= 0 dans cet echantillon")
     print(f"{label}: n={len(pnl)} gagnants={len(wins)} ({len(wins)/len(pnl)*100:.1f}%) TP={tps} SL={len(pnl)-tps}")
     print(f"  P&L net total={sum(pnl):+.2f} USD | moyenne={st.mean(pnl):+.2f} USD | ecart-type={st.stdev(pnl):.2f} USD")
     print(f"  gross profit={gp:+.2f} | gross loss={gl:.2f} | profit factor={pf:.3f}")
