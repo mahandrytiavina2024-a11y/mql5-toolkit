@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.ex5
+*.log
+bot_entries.json
+.env
+.env.*
+*.key
+*.pem
+*.set
+config/
